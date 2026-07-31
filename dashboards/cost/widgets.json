@@ -1,0 +1,14 @@
+{
+  "widgets": [
+    {
+      "type": "line",
+      "title": "Monthly Spend Trend",
+      "query": "-- placeholder --"
+    },
+    {
+      "type": "table",
+      "title": "Top Cost Resources",
+      "query": "-- placeholder --"
+    }
+  ]
+}
