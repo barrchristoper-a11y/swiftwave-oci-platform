@@ -1,0 +1,16 @@
+{
+  "name": "swiftwave-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node ./index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.3",
+    "express-session": "^1.17.3",
+    "oci-sdk": "^2.138.0"
+  }
+}
