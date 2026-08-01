@@ -29,18 +29,19 @@ let monitoringClient = null;
 let usageClient = null;
 
 if (oci && hasOciEnv) {
-  const config = {
-    user: process.env.OCI_USER,
-    fingerprint: process.env.OCI_FINGERPRINT,
-    tenancy: process.env.OCI_TENANCY,
-    region: process.env.OCI_REGION,
-    privateKey: process.env.OCI_PRIVATE_KEY,
-  };
-
   try {
-    identityClient = new oci.identity.IdentityClient({ config });
-    monitoringClient = new oci.monitoring.MonitoringClient({ config });
-    usageClient = new oci.usageapi.UsageapiClient({ config });
+    const provider = new oci.common.SimpleAuthenticationDetailsProvider(
+      process.env.OCI_TENANCY,
+      process.env.OCI_USER,
+      process.env.OCI_FINGERPRINT,
+      process.env.OCI_PRIVATE_KEY,
+      null,
+      oci.common.Region.fromRegionId(process.env.OCI_REGION)
+    );
+
+    identityClient = new oci.identity.IdentityClient({ authenticationDetailsProvider: provider });
+    monitoringClient = new oci.monitoring.MonitoringClient({ authenticationDetailsProvider: provider });
+    usageClient = new oci.usageapi.UsageapiClient({ authenticationDetailsProvider: provider });
   } catch (err) {
     console.error('Failed to initialize OCI clients:', err.message);
   }
